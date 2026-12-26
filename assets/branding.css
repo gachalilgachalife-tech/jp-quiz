@@ -1,0 +1,16 @@
+/* Identité visuelle Boustiferry */
+.topbar .brand { min-width: 0; flex-wrap: wrap; gap: 8px; }
+.brand-home { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+.brand-home img { display: block; width: clamp(120px, 24vw, 230px); height: auto; }
+.brand-home .logo-light { display: none; }
+:root[data-theme="light"] .brand-home .logo-light { display: block; }
+:root[data-theme="light"] .brand-home .logo-dark { display: none; }
+.brand-home:hover { opacity: .85; }
+.brand-home:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
+#fullscreenBtn[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .topbar { flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
+  .topbar .brand { flex: 1 1 auto; }
+  .topbar .top-actions { margin-left: auto; }
+  .brand-home img { width: clamp(120px, 40vw, 175px); }
+}
