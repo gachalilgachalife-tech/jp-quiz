@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>JP Quiz</title>
+  <title>Apprendre le japonais — Boustiferry</title>
   <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/branding.css" />
   <style>
     .select-wrap { display: none; }
     .select-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
@@ -189,15 +190,16 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="dot"></span>
-      <span class="brand-title">JP Quiz</span>
+      <a class="brand-home" href="./index.html" aria-label="Accueil — Apprendre le japonais by Boustiferry">
+        <img class="logo-light" src="./assets/logo.png" alt="あpprendre le japonais by Boustiferry" />
+        <img class="logo-dark" src="./assets/logo-dark.png" alt="あpprendre le japonais by Boustiferry" />
+      </a>
       <span id="modeChip" class="chip">—</span>
     </div>
 
     <div class="top-actions">
       <button id="themeToggle" class="btn secondary" type="button">🌙 / ☀️</button>
-      <button id="fullscreenBtn" class="btn secondary" type="button">Plein écran</button>
-      <a class="btn secondary" href="./index.html">Menu</a>
+      <button id="fullscreenBtn" hidden class="btn secondary" type="button">Plein écran</button>
     </div>
   </header>
 
@@ -1464,7 +1466,12 @@
       app = state;
     });
 
-    fullscreenBtn?.addEventListener("click", requestFullscreenToggle);
+    const isIPhone = /iPhone|iPod/i.test(navigator.userAgent);
+    const supportsFullscreen = Boolean(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+    if (fullscreenBtn && !isIPhone && supportsFullscreen) {
+      fullscreenBtn.hidden = false;
+      fullscreenBtn.addEventListener("click", requestFullscreenToggle);
+    }
 
     btnStop?.addEventListener("click", () => location.href = "./index.html");
 
